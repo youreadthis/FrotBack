@@ -1,247 +1,212 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Каталог товаров учебного интернет-магазина.">
-  <title>Каталог товаров — Учебный интернет-магазин</title>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/main.js" defer></script>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Каталог — Bootstrap Shop</title>
+	<link
+		href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+		rel="stylesheet"
+	>
+	<link rel="stylesheet" href="css/custom.css">
 </head>
-<body>
-  <header class="site-header" id="site-header">
-    <div class="site-header__inner">
-      <a class="site-header__logo" href="index.html">DeliveryShop</a>
+<body class="bg-light">
+	<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+		<div class="container">
+			<a class="navbar-brand" href="index.html">Bootstrap Shop</a>
 
-      <nav class="site-nav" aria-label="Основная навигация">
-        <ul class="site-nav__list">
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html">
-              Главная
-            </a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link site-nav__link--active" href="catalog.html">Каталог</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="contacts.html">Контакты</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="reviews.html">Отзывы</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="index.html#popular">
-              Популярные товары
-            </a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="account.html">Личный кабинет</a>
-          </li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+			<button
+				class="navbar-toggler"
+				type="button"
+				data-bs-toggle="collapse"
+				data-bs-target="#mainNavbar"
+				aria-controls="mainNavbar"
+				aria-expanded="false"
+				aria-label="Переключить навигацию"
+			>
+				<span class="navbar-toggler-icon"></span>
+			</button>
 
-  <main>
-    <nav class="breadcrumbs" aria-label="Хлебные крошки">
-      <a class="breadcrumbs__link" href="index.html">Главная</a>
-      <span class="breadcrumbs__current">Каталог</span>
-    </nav>
+			<div class="collapse navbar-collapse" id="mainNavbar">
+				<ul class="navbar-nav ms-auto">
+					<li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+					<li class="nav-item"><a class="nav-link active" aria-current="page" href="catalog.html">Каталог</a></li>
+					<li class="nav-item"><a class="nav-link" href="product.html">Товар</a></li>
+					<li class="nav-item"><a class="nav-link" href="order.html">Заявка</a></li>
+					<li class="nav-item dropdown">
+						<a
+							class="nav-link dropdown-toggle"
+							href="#"
+							role="button"
+							data-bs-toggle="dropdown"
+							aria-expanded="false"
+						>
+							Дополнительно
+						</a>
+						<ul class="dropdown-menu">
+							<li><a class="dropdown-item" href="catalog.html">Все товары</a></li>
+							<li><a class="dropdown-item" href="order.html">Оформить заявку</a></li>
+							<li><a class="dropdown-item" href="index.html#popular">Популярное</a></li>
+						</ul>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</nav>
 
-    <section class="section">
-      <h1>Каталог товаров</h1>
-      <p>
-        На этой странице представлен учебный каталог товаров.
-        В дальнейшем здесь будут добавлены фильтры, сортировка и более
-        подробные карточки.
-      </p>
-    </section>
+	<main class="container my-5">
+		<div class="alert alert-info" role="alert">
+			Выберите товар из каталога. Карточки товаров оформлены с помощью компонента Bootstrap <code>card</code>.
+		</div>
 
-    <section class="catalog-layout">
-      <aside class="catalog-filters">
-        <h2>Фильтры</h2>
+		<div class="d-flex justify-content-between align-items-center mb-4">
+			<h1 class="h2 mb-0">Каталог товаров</h1>
+			<a class="btn btn-outline-primary" href="order.html">
+				Оставить заявку
+			</a>
+		</div>
 
-        <form class="filters-form" action="#" method="get">
-          <fieldset>
-            <legend>Категория</legend>
+		<div class="row g-4">
+			<div class="col-12 col-md-6 col-lg-4">
+				<div class="card h-100 shadow-sm">
+					<div class="card-body d-flex flex-column">
+						<div class="d-flex justify-content-between align-items-start mb-3">
+							<h2 class="card-title h5">Товар 1</h2>
+							<span class="badge bg-success">Новинка</span>
+						</div>
+						<p class="card-text text-muted">
+							Краткое описание учебного товара для каталога.
+						</p>
+						<p class="fw-bold fs-5 mt-auto">1000 руб.</p>
+						<div class="d-flex gap-2">
+							<a class="btn btn-primary" href="product.html">Подробнее</a>
+							<button
+								class="btn btn-outline-primary"
+								type="button"
+								data-bs-toggle="modal"
+								data-bs-target="#orderModal"
+							>
+								Заказать
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
 
-            <label>
-              <input type="checkbox" name="category" value="all">
-              Все товары
-            </label>
+			<div class="col-12 col-md-6 col-lg-4">
+				<div class="card h-100 shadow-sm">
+					<div class="card-body d-flex flex-column">
+						<div class="d-flex justify-content-between align-items-start mb-3">
+							<h2 class="card-title h5">Товар 2</h2>
+							<span class="badge bg-warning text-dark">Хит</span>
+						</div>
+						<p class="card-text text-muted">
+							Краткое описание второго учебного товара.
+						</p>
+						<p class="fw-bold fs-5 mt-auto">1500 руб.</p>
+						<div class="d-flex gap-2">
+							<a class="btn btn-primary" href="product.html">Подробнее</a>
+							<button
+								class="btn btn-outline-primary"
+								type="button"
+								data-bs-toggle="modal"
+								data-bs-target="#orderModal"
+							>
+								Заказать
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
 
-            <label>
-              <input type="checkbox" name="category" value="popular">
-              Популярные
-            </label>
+			<div class="col-12 col-md-6 col-lg-4">
+				<div class="card h-100 shadow-sm">
+					<div class="card-body d-flex flex-column">
+						<div class="d-flex justify-content-between align-items-start mb-3">
+							<h2 class="card-title h5">Товар 3</h2>
+							<span class="badge bg-danger">Скидка</span>
+						</div>
+						<p class="card-text text-muted">
+							Краткое описание третьего учебного товара.
+						</p>
+						<p class="fw-bold fs-5 mt-auto">2000 руб.</p>
+						<div class="d-flex gap-2">
+							<a class="btn btn-primary" href="product.html">Подробнее</a>
+							<button
+								class="btn btn-outline-primary"
+								type="button"
+								data-bs-toggle="modal"
+								data-bs-target="#orderModal"
+							>
+								Заказать
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</main>
 
-            <label>
-              <input type="checkbox" name="category" value="new">
-              Новинки
-            </label>
-          </fieldset>
+	<div
+		class="modal fade"
+		id="orderModal"
+		tabindex="-1"
+		aria-labelledby="orderModalLabel"
+		aria-hidden="true"
+	>
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h2 class="modal-title h5" id="orderModalLabel">
+						Быстрая заявка
+					</h2>
+					<button
+						type="button"
+						class="btn-close"
+						data-bs-dismiss="modal"
+						aria-label="Закрыть"
+					></button>
+				</div>
 
-          <fieldset>
-            <legend>Цена</legend>
+				<div class="modal-body">
+					<p class="text-muted">
+						Оставьте контактные данные, и менеджер свяжется с вами.
+					</p>
 
-            <label for="price-from">От</label>
-            <input id="price-from" name="price-from" type="number" min="0" placeholder="0">
+					<form>
+						<div class="mb-3">
+							<label for="modal-name" class="form-label">Имя</label>
+							<input id="modal-name" type="text" class="form-control" required>
+						</div>
 
-            <label for="price-to">До</label>
-            <input id="price-to" name="price-to" type="number" min="0" placeholder="5000">
-          </fieldset>
+						<div class="mb-3">
+							<label for="modal-phone" class="form-label">Телефон</label>
+							<input id="modal-phone" type="tel" class="form-control" required>
+						</div>
 
-          <button class="button button--primary button--outlined" type="submit">Применить</button>
-        </form>
-      </aside>
+						<div class="form-check mb-3">
+							<input id="modal-agree" class="form-check-input" type="checkbox" required>
+							<label class="form-check-label" for="modal-agree">
+								Согласен на обработку данных
+							</label>
+						</div>
+					</form>
+				</div>
 
-      <section class="catalog-products">
-        <h2>Список товаров</h2>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+						Закрыть
+					</button>
+					<button type="button" class="btn btn-primary">
+						Отправить
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
 
-        <div class="products-grid">
-          <article class="product-card product-card--featured" data-image="images/product-1.svg">
-            <h3 class="product-card__title">Письмо</h3>
-            <p class="product-card__description">Отправка письма</p>
-            <p class="product-card__price">Цена: 1000 руб.</p>
-            <div class="product-card__actions">
-              <button class="button button--secondary product-card__details-button" type="button">Подробнее</button>
-              <button class="button button--primary button--outlined product-card__order-button" type="button" data-product="Письмо">Заказать</button>
-            </div>
-          </article>
-
-          <article class="product-card product-card--featured" data-image="images/product-2.svg">
-            <h3 class="product-card__title">Лёгкий груз</h3>
-            <p class="product-card__description">Офромить доставку легковесного(до 2кг) груза</p>
-            <p class="product-card__price">Цена: 1500 руб.</p>
-            <div class="product-card__actions">
-              <button class="button button--secondary product-card__details-button" type="button">Подробнее</button>
-              <button class="button button--primary button--outlined product-card__order-button" type="button" data-product="Лёгкий груз">Заказать</button>
-            </div>
-          </article>
-
-          <article class="product-card product-card--featured" data-image="images/product-3.svg">
-            <h3 class="product-card__title">Спец письмо</h3>
-            <p class="product-card__description">Доставка письма за пределы странны</p>
-            <p class="product-card__price">Цена: 2000 руб.</p>
-            <div class="product-card__actions">
-              <button class="button button--secondary product-card__details-button" type="button">Подробнее</button>
-              <button class="button button--primary button--outlined product-card__order-button" type="button" data-product="Спец письмо">Заказать</button>
-            </div>
-          </article>
-
-          <article class="product-card product-card--featured" data-image="images/postal-stamps.svg">
-            <h3 class="product-card__title">Набор почтовых марок</h3>
-            <p class="product-card__description">Коллекционный набор марок для писем и открыток.</p>
-            <p class="product-card__price">Цена: 350 руб.</p>
-            <div class="product-card__actions">
-              <button class="button button--secondary product-card__details-button" type="button">Подробнее</button>
-              <button class="button button--primary button--outlined product-card__order-button" type="button" data-product="Набор почтовых марок">Заказать</button>
-            </div>
-          </article>
-
-          <article class="product-card product-card--featured" data-image="images/postal-envelopes.svg">
-            <h3 class="product-card__title">Набор конвертов</h3>
-            <p class="product-card__description">Пять плотных конвертов для писем и поздравительных открыток.</p>
-            <p class="product-card__price">Цена: 490 руб.</p>
-            <div class="product-card__actions">
-              <button class="button button--secondary product-card__details-button" type="button">Подробнее</button>
-              <button class="button button--primary button--outlined product-card__order-button" type="button" data-product="Набор конвертов">Заказать</button>
-            </div>
-          </article>
-
-          <article class="product-card product-card--featured" data-image="images/postal-box.svg">
-            <h3 class="product-card__title">Почтовая коробка</h3>
-            <p class="product-card__description">Прочная коробка для аккуратной отправки небольших посылок.</p>
-            <p class="product-card__price">Цена: 790 руб.</p>
-            <div class="product-card__actions">
-              <button class="button button--secondary product-card__details-button" type="button">Подробнее</button>
-              <button class="button button--primary button--outlined product-card__order-button" type="button" data-product="Почтовая коробка">Заказать</button>
-            </div>
-          </article>
-        </div>
-      </section>
-    </section>
-  </main>
-
-  <footer>
-    <p>&copy; 2026 Учебный проект. Все права защищены.</p>
-    <p>Дисциплина: Фронтенд и бэкенд разработка</p>
-  </footer>
-
-  <a class="back-to-header" href="#site-header" aria-label="Вернуться к шапке сайта">
-    <span aria-hidden="true">↑</span>
-  </a>
-
-  <dialog class="product-dialog" id="product-dialog" aria-labelledby="product-dialog-title">
-    <div class="product-dialog__content">
-      <img class="product-dialog__image" id="product-dialog-image" src="images/product-placeholder.svg" alt="">
-      <div class="product-dialog__details">
-        <h2 class="product-dialog__title" id="product-dialog-title"></h2>
-        <p class="product-dialog__description" id="product-dialog-description"></p>
-        <div class="product-dialog__actions">
-          <button class="button button--secondary" type="button" id="close-product-dialog">Закрыть</button>
-          <button class="button button--primary button--outlined" type="button" id="order-from-details">Заказать</button>
-        </div>
-      </div>
-    </div>
-  </dialog>
-
-  <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
-    <h2 class="order-dialog__title" id="order-dialog-title">Оформление заявки</h2>
-
-    <form class="order-form" id="order-form" action="#" method="post" novalidate>
-      <input id="selected-product" name="selected-product" type="hidden">
-
-      <div class="order-form__field">
-        <label class="order-form__label" for="order-name">ФИО</label>
-        <input class="order-form__input" id="order-name" name="name" type="text" placeholder="Введите ваши ФИО" minlength="2" autocomplete="given-name" required>
-      </div>
-
-      <div class="order-form__field">
-        <label class="order-form__label" for="order-email">Электронная почта</label>
-        <input class="order-form__input" id="order-email" name="email" type="email" placeholder="example@mail.ru" autocomplete="email" required>
-      </div>
-
-      <div class="order-form__field">
-        <label class="order-form__label" for="order-phone">Телефон</label>
-        <input class="order-form__input" id="order-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (900) 000-00-00" pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$" required>
-        <small class="order-form__hint">Формат: +7 (900) 000-00-00</small>
-      </div>
-
-      <div class="order-form__field">
-        <label class="order-form__label" for="order-date">Дата связи</label>
-        <input class="order-form__input" id="order-date" name="date" type="date">
-      </div>
-
-      <div class="order-form__field">
-        <label class="order-form__label" for="order-topic">Тема заявки</label>
-        <select class="order-form__select" id="order-topic" name="topic" required>
-          <option value="">Выберите тему</option>
-          <option value="product">Заказ товара</option>
-          <option value="consultation">Консультация</option>
-          <option value="delivery">Доставка</option>
-        </select>
-      </div>
-
-      <div class="order-form__field">
-        <label class="order-form__label" for="order-comment">Комментарий</label>
-        <textarea class="order-form__textarea" id="order-comment" name="comment" rows="4" placeholder="Укажите дополнительную информацию"></textarea>
-      </div>
-
-      <div class="order-form__field order-form__field--checkbox">
-        <label class="order-form__label">
-          <input class="order-form__checkbox" id="order-agreement" name="agreement" type="checkbox" required>
-          Я согласен на обработку данных
-        </label>
-      </div>
-
-      <div class="order-form__actions">
-        <button class="button button--secondary" type="button" id="close-order-dialog">Закрыть</button>
-        <button class="button button--primary button--outlined" type="submit">Отправить заявку</button>
-      </div>
-    </form>
-  </dialog>
-
-  <p class="success-message" id="success-message" hidden>Форма успешно отправлена!</p>
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js">
+	</script>
 </body>
 </html>
