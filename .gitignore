@@ -5,8 +5,11 @@ Thumbs.db
 # Настройки редактора
 .vscode/
 
-# Логи
+# Логи и отчёты инструментов
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
 # Временные файлы
 *.tmp
@@ -15,3 +18,16 @@ Thumbs.db
 # Переменные окружения
 .env
 .env.*
+!.env.example
+
+# Зависимости, сборка и кэши
+kr1-html-css-shop/node_modules/
+kr1-html-css-shop/dist/
+kr1-html-css-shop/coverage/
+kr1-html-css-shop/.vite/
+kr1-html-css-shop/.cache/
+
+# Playwright/Puppeteer артефакты
+kr1-html-css-shop/playwright-report/
+kr1-html-css-shop/test-results/
+kr1-html-css-shop/.puppeteer/
