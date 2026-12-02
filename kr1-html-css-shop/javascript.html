@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f2f0e9" />
+    <title>Основы JavaScript — LAYBASE</title>
+    <script defer src="./js/data.js"></script>
+    <script defer src="./js/main.js"></script>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Trebuchet MS", sans-serif;
+        color: #202820;
+        background: #f2f0e9;
+      }
+
+      body {
+        box-sizing: border-box;
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 48px 24px;
+      }
+
+      h1 {
+        margin-bottom: 12px;
+        font-size: clamp(2rem, 8vw, 4rem);
+        line-height: 1.05;
+      }
+
+      p {
+        line-height: 1.6;
+      }
+
+      #lesson-message {
+        margin: 28px 0;
+        padding: 16px;
+        border-left: 4px solid #d65b35;
+        background: #fffdf7;
+      }
+
+      code {
+        padding: 2px 5px;
+        background: #e4e1d7;
+      }
+
+      a {
+        color: #315d43;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a href="./">На главную LAYBASE</a>
+      <h1>Основы JavaScript</h1>
+      <p>Откройте консоль браузера, чтобы посмотреть данные товара и результаты функций.</p>
+      <p id="lesson-message">Скрипт загружается…</p>
+      <h2>Почему используется textContent</h2>
+      <p>
+        <code>textContent</code> вставляет значение как обычный текст. Если без проверки
+        поместить пользовательские данные в <code>innerHTML</code>, браузер разберёт их
+        как HTML: например, вредоносная разметка может выполнить скрипт или подменить
+        содержимое страницы. Для обычного текста используйте <code>textContent</code>.
+      </p>
+    </main>
+  </body>
+</html>
