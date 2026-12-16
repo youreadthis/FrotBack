@@ -9,6 +9,7 @@ import CatalogPage from './pages/CatalogPage.jsx';
 import Promotions from './pages/Promotions.jsx';
 import Cart from './components/Cart.jsx';
 import ServerPage from './pages/ServerPage.jsx';
+import PaymentMethodsPage from './pages/PaymentMethodsPage.jsx';
 import AccountPage from './pages/AccountPage.jsx';
 
 const themeKey = 'laybase-theme';
@@ -75,6 +76,14 @@ export default function App() {
               <main className="page-width basket">
                 <Cart items={cart} {...controls} />
               </main>
+            }
+          />
+          <Route
+            path="/account/payments"
+            element={
+              <AccountPage>
+                <PaymentMethodsPage />
+              </AccountPage>
             }
           />
           <Route path="/account" element={<AccountPage />} />
