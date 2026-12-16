@@ -62,3 +62,7 @@ export const servers = [
 ];
 
 export const formatPrice = (price) => `${new Intl.NumberFormat('ru-RU').format(price)} ₽`;
+export const offers = [
+  { code: 'LAY10', percent: 10, minimum: 0, title: 'На любую покупку' },
+  { code: 'BOOST20', percent: 20, minimum: 1000, title: 'На заказ от 1 000 ₽' },
+];
